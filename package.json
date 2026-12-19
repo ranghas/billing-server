@@ -1,0 +1,37 @@
+{
+  "name": "work-tracker",
+  "version": "2.9.3",
+  "private": true,
+  "description": "Offline-first Android-optimised work tracker with Excel import, A4 PDF/image/print export, JSON backup and priority views.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sync:www": "node scripts/sync-www.mjs",
+    "billing:keys": "node scripts/setup-billing-keys.mjs",
+    "billing:plans": "node scripts/create-razorpay-plans.mjs",
+    "billing:mock": "node tests/mock-razorpay.mjs",
+    "apk:debug": "node scripts/sync-www.mjs && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "apk:release": "node scripts/sync-www.mjs && npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "keywords": [
+    "work-tracker",
+    "pwa",
+    "offline",
+    "excel",
+    "pdf"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/core": "^6.2.4",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.2",
+    "qrcode": "^1.5.4",
+    "tesseract.js": "^7.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4"
+  }
+}
